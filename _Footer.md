@@ -21,10 +21,11 @@ Currently our API serves the following endpoints:
 
 # Author Endpoints
 ***
-## **Endpoint: https://project-cmput404.herokuapp.com/api/authors**
+##  Endpoint: https://project-cmput404.herokuapp.com/api/authors
+```
 Purpose: Retrieves all authors hosted on the server
 REST Methods: GET
-***
+```
 ```
 GET /api/posts HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
