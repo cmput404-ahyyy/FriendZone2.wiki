@@ -31,26 +31,26 @@ Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0
 Content-Type: application/json
 
 Response:
-[  </br>
-    { </br>
-        "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
-        "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
-        "firstName": "John",
-        "lastName": "Doe",
-        "userName": "j_doe",
-        "hostName": "http://127.0.0.1:8000",
-        "githubUrl": "https://github.com/jdoe"
-    },
-    {
-        "url": "http://127.0.0.1:8000/api/author/23284e65-ab03-4da1-9a20-1944ec78f3e8",
-        "pk": "23284e65-ab03-4da1-9a20-1944ec78f3e8",
-        "firstName": "Adam",
-        "lastName": "Johnson",
-        "userName": "ajoe",
-        "hostName": "http://127.0.0.1:8000",
-        "githubUrl": "https://github.com/ajoe"
-    }
-]
+*[  
+*    { 
+*        "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
+*       "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
+*        "firstName": "John",
+*        "lastName": "Doe",
+*        "userName": "j_doe",
+*        "hostName": "http://127.0.0.1:8000",
+*        "githubUrl": "https://github.com/jdoe"
+*    },
+*    {
+*       "url": "http://127.0.0.1:8000/api/author/23284e65-ab03-4da1-9a20-1944ec78f3e8",
+*       "pk": "23284e65-ab03-4da1-9a20-1944ec78f3e8",
+*        "firstName": "Adam",
+*        "lastName": "Johnson",
+*        "userName": "ajoe",
+*        "hostName": "http://127.0.0.1:8000",
+*        "githubUrl": "https://github.com/ajoe"
+*    }
+*]
 
 
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/author/<author_id>**
