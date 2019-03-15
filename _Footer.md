@@ -229,8 +229,9 @@ Response:
         "visibleTo": []
     }
 ]
-
+```
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/posts/<post_id>**
+
 ```
 Purpose: Retrieves updates and deletes a post of an authorized author
 REST Methods: GET PUT DELETE
