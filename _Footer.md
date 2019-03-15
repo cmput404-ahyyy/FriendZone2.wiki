@@ -235,6 +235,7 @@ Response:
 ```
 Purpose: Retrieves updates and deletes a post of an authorized author
 REST Methods: GET PUT DELETE
+
 ```
 
 ```
@@ -298,6 +299,7 @@ Response:
              "message": "Updated your Post"
          }
 
+```
 ```
 DELETE /api/posts/<post_id> HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
