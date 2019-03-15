@@ -431,3 +431,58 @@ Content-Type: application/json
 Response: HTTP status code 200/201 for success
           HTTP status code 4xx for failure
 ```
+## **Endpoint: http://service/author/<authorid>/friends/<authorid2>**
+```
+Purpose: check whether <authorid> and <authorid2> are friends
+REST Methods: GET
+```
+```
+GET /api/author/<authorid>/friends/<authorid2> HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+{
+    Null
+}
+```
+```
+Response:
+{
+  "query":"Friends",
+  "authors": [
+    "authorid1",
+    "authorid2"
+  ]
+  "friends": BoolValue
+}
+```
+## **Endpoint: http://service/author/<authorid>/friends/**
+```
+Purpose: get all frineds of a <authorid>
+REST Methods: GET
+```
+```
+GET /api/authors/<authorid>/friends/ HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+{
+    Null
+}
+```
+```
+Response:
+{
+  "query":"Friends",
+  "authors": [
+    "authorid1",
+    "authorid2"
+    ...
+  ]
+}
+```
+
