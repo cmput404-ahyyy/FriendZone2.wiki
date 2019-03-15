@@ -15,9 +15,9 @@ Currently our API serves the following endpoints:
 5. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts
 6. https://project-cmput404.herokuapp.com/api/posts/<pk>
 7. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
-8. https://project-cmput404.herokuapp.com/api/FriendRequest 
-9.https://project-cmput404.herokuapp.com/api/author/<authorid>/friends/<authorid2> IN PROGRESS
-10. https://project-cmput404.herokuapp.com/service/author/<authorid>/friends  IN PROGRESS
+8. https://project-cmput404.herokuapp.com/api/friendRequest 
+9. https://project-cmput404.herokuapp.com/api/friendResult/<pk> </br>
+10.https://project-cmput404.herokuapp.com/api/unfriend/<pk> 
 
 # Author Endpoints
 ***
@@ -31,8 +31,8 @@ Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0
 Content-Type: application/json
 
 Response:
-[
-    {
+[  </br>
+    { </br>
         "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
         "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
         "firstName": "John",
