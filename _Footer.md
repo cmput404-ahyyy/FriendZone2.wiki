@@ -17,9 +17,9 @@ Currently our API serves the following endpoints:
 5. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts
 6. https://project-cmput404.herokuapp.com/api/posts/<pk>
 7. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
-8. https://project-cmput404.herokuapp.com/api/friendRequest 
-9. https://project-cmput404.herokuapp.com/api/friendResult/<pk> 
-10.https://project-cmput404.herokuapp.com/api/unfriend/<pk> 
+8. https://project-cmput404.herokuapp.com/api/friendRequest
+9. https://project-cmput404.herokuapp.com/api/friendResult
+10.https://project-cmput404.herokuapp.com/api/unfriend
 ```
 # Author Endpoints
 ***
@@ -36,8 +36,8 @@ Content-Type: application/json
 ```
 ```
 Response:
-[ 
-   { 
+[
+   {
        "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
        "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
        "firstName": "John",
@@ -61,7 +61,7 @@ Response:
 ## Endpoint: https://project-cmput404.herokuapp.com/api/author/<author_id>
 ```
 Purpose: Retrieves details and update author profile hosted on the server
-REST Methods: GET PUT 
+REST Methods: GET PUT
 ```
 ```
 GET /api/author/<author_id> HTTP/1.1
@@ -105,16 +105,16 @@ Response:
         "query":"Update Author Details",
         "success":True,
         "message":"Updated Information",
-      
+
 }
 ```
 
 # Post Endpoints
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/author/posts**
 ```
-Purpose: Retrieves posts visible to current authenticated Author. An author can make a post 
-on server this endpoint 
-REST Methods: GET 
+Purpose: Retrieves posts visible to current authenticated Author. An author can make a post
+on server this endpoint
+REST Methods: GET
 ```
 ```
 GET /api/author/posts HTTP/1.1
@@ -136,7 +136,7 @@ Response:
                 "origin": "http://127.0.0.1:8000/",
                 "contentType": "text/plain",
                 "author": {
-                  "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b- 
+                  "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-
                    f2b71f108472",
                    "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
                     "firstName": "Adam",
@@ -166,7 +166,7 @@ Response:
                 "origin": "http://127.0.0.1:8000/",
                 "contentType": "text/plain",
                 "author": {
-                    "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b- 
+                    "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-
                      f2b71f108472",
                     "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
                     "firstName": "Adam",
@@ -193,8 +193,8 @@ Response:
 
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/posts**
 ```
-Purpose: Retrieves all public posts hosted on the server 
-REST Methods: GET  
+Purpose: Retrieves all public posts hosted on the server
+REST Methods: GET
 ```
 
 ```
@@ -235,7 +235,6 @@ Response:
 ```
 Purpose: Retrieves updates and deletes a post of an authorized author
 REST Methods: GET PUT DELETE
-
 ```
 
 ```
@@ -318,7 +317,7 @@ Response:
 ```
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/posts/<post_id>/comments**
 ```
-Purpose: Retrieves and makes comments to a specified post 
+Purpose: Retrieves and makes comments to a specified post
 REST Methods: GET POST
 ```
 ```
@@ -353,15 +352,82 @@ Content-Type: application/json
 ```
 ```
 Response:
-      
+
         {
           "query": "Create Comment",
           "success": true,
           "message": "Comment created"
         }
 ```
+# Friends Endpoints
+8. https://project-cmput404.herokuapp.com/api/friendRequest
+9. https://project-cmput404.herokuapp.com/api/friendResult
+10.https://project-cmput404.herokuapp.com/api/unfriend
 
- 
+## **Endpoint: https://project-cmput404.herokuapp.com/api/friendResult**
+```
+Purpose: reject of accept one friend request of mine
+REST Methods: POST
+```
+```
+POST /api/unfriend HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+{
+    "from_author": "author pk(primary key)",
+    "to_author": "author pk(primary key)",
+}
+```
+```
+Response: HTTP status code 200 for success
+          HTTP status code 404,405 for failure
+```
 
+## **Endpoint: https://project-cmput404.herokuapp.com/api/friendResult**
+```
+Purpose: reject of accept one friend request of mine
+REST Methods: POST
+```
+```
+POST /api/friendResult HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+{
+    "from_author": "author pk(primary key)",
+    "to_author": "author pk(primary key)",
+    "accepted": "Bool value",
+    "regected": "Bool value"
+}
+```
+```
+Response: HTTP status code 200 for success
+          HTTP status code 404,405 for failure
+```
 
-
+## **Endpoint: https://project-cmput404.herokuapp.com/api/friendRequest**
+```
+Purpose: send a friend request from author to author, also follow automaticly
+REST Methods: POST
+```
+```
+POST /api/friendRequest HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+{
+    "from_author": author pk(primary key),
+    "to_author": author pk(primary key),
+}
+```
+```
+Response: HTTP status code 200/201 for success
+          HTTP status code 4xx for failure
+```
