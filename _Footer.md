@@ -189,7 +189,7 @@ Response:
         ]
     ]
 }
-
+```
 
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/posts**
 ```
@@ -269,6 +269,7 @@ Response:
     }
 ]
 ```
+```
 PUT /api/posts/<post_id> HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
@@ -323,6 +324,7 @@ HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
 ```
+```
 Response:
 {
     "query": "Get Post Comments",
@@ -331,11 +333,12 @@ Response:
 }
 
 ```
+```
 POST /api/posts/<post_id>/comments HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
-
+```
 ```
 {
     "comment": "Hey there",
@@ -344,6 +347,7 @@ Content-Type: application/json
     "postid": "p19203f9d-48cb-44f9-80ee-42baebb03fe7"
 }
 
+```
 ```
 Response:
       
