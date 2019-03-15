@@ -1,11 +1,13 @@
 Welcome to FriendZone if you wish to get access to access our API please contact any of us and will give you your credentials:
 
+```
 Hamdi Yusuf hyusuf@ualberta.ca
 Abdurahman Hersi abdurahm@ualberta.ca
 Yi Zhang yi16@ualberta.ca
 Yonael Bekele yonael@ualberta.ca
 Yuqi Zhang yuqi8@ualberta.ca
-
+```
+```
 Currently our API serves the following endpoints:
 
 1. https://project-cmput404.herokuapp.com/api/authors
@@ -16,9 +18,9 @@ Currently our API serves the following endpoints:
 6. https://project-cmput404.herokuapp.com/api/posts/<pk>
 7. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
 8. https://project-cmput404.herokuapp.com/api/friendRequest 
-9. https://project-cmput404.herokuapp.com/api/friendResult/<pk> </br>
+9. https://project-cmput404.herokuapp.com/api/friendResult/<pk> 
 10.https://project-cmput404.herokuapp.com/api/unfriend/<pk> 
-
+```
 # Author Endpoints
 ***
 ##  Endpoint: https://project-cmput404.herokuapp.com/api/authors
@@ -27,7 +29,7 @@ Purpose: Retrieves all authors hosted on the server
 REST Methods: GET
 ```
 ```
-GET /api/posts HTTP/1.1
+GET /api/authors HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -56,15 +58,18 @@ Response:
 ]
 ```
 
-## **Endpoint: https://project-cmput404.herokuapp.com/api/author/<author_id>**
+## Endpoint: https://project-cmput404.herokuapp.com/api/author/<author_id>
+```
 Purpose: Retrieves details and update author profile hosted on the server
 REST Methods: GET PUT 
-***
-GET /api/posts HTTP/1.1
+```
+```
+GET /api/author/<author_id> HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
-
+```
+```
 Response:
 [
     {
@@ -77,7 +82,9 @@ Response:
         "githubUrl": "https://github.com/jdoe"
     },
 ]
-PUT /api/posts HTTP/1.1
+```
+```
+PUT /api/author/<author_id> HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -100,17 +107,22 @@ Response:
         "message":"Updated Information",
       
 }
+```
 
 # Post Endpoints
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/author/posts**
-Purpose: Retrieves posts visible to current authenticated Author 
-REST Methods: GET POST 
-***
-GET /api/posts HTTP/1.1
+```
+Purpose: Retrieves posts visible to current authenticated Author. An author can make a post 
+on server this endpoint 
+REST Methods: GET 
+```
+```
+GET /api/author/posts HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
-
+```
+```
 Response:
 {
     "query": "posts",
@@ -124,8 +136,9 @@ Response:
                 "origin": "http://127.0.0.1:8000/",
                 "contentType": "text/plain",
                 "author": {
-                    "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
-                    "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
+                  "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b- 
+                   f2b71f108472",
+                   "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
                     "firstName": "Adam",
                     "lastName": "Johnson",
                     "userName": "adam12",
@@ -153,7 +166,8 @@ Response:
                 "origin": "http://127.0.0.1:8000/",
                 "contentType": "text/plain",
                 "author": {
-                    "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b-f2b71f108472",
+                    "url": "http://127.0.0.1:8000/api/author/26b6eabd-2a27-4186-8d4b- 
+                     f2b71f108472",
                     "pk": "26b6eabd-2a27-4186-8d4b-f2b71f108472",
                     "firstName": "Adam",
                     "lastName": "Johnson",
@@ -177,4 +191,170 @@ Response:
 }
 
 
+## **Endpoint: https://project-cmput404.herokuapp.com/api/posts**
+```
+Purpose: Retrieves all public posts hosted on the server 
+REST Methods: GET  
+```
+
+```
+GET /api/posts HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+Response:
+[
+      {
+        "postid": "19203f9d-48cb-44f9-80ee-42baebb03fe7",
+        "publicationDate": "2019-03-15T07:54:40Z",
+        "title": "asdasda",
+        "source": "http://127.0.0.1:8000/",
+        "origin": "http://127.0.0.1:8000/",
+        "contentType": "text/plain",
+        "author": {
+            "url": "http://127.0.0.1:8000/api/author/88b51df2-d0ad-4ce0-8506-9039a46dba21",
+            "pk": "88b51df2-d0ad-4ce0-8506-9039a46dba21",
+            "firstName": "John",
+            "lastName": "Doe",
+            "userName": "Jdoe",
+            "hostName": "http://127.0.0.1:8000",
+            "githubUrl": "https://github.com/jdoe"
+        },
+        "content": "safdasfa",
+        "permission": "P",
+        "categories": [],
+        "unlisted": false,
+        "visibleTo": []
+    }
+]
+
+## **Endpoint: https://project-cmput404.herokuapp.com/api/posts/<post_id>**
+```
+Purpose: Retrieves updates and deletes a post of an authorized author
+REST Methods: GET PUT DELETE
+```
+
+```
+GET /api/posts/<post_id> HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+Response:
+[
+      {
+        "postid": "19203f9d-48cb-44f9-80ee-42baebb03fe7",
+        "publicationDate": "2019-03-15T07:54:40Z",
+        "title": "asdasda",
+        "source": "http://127.0.0.1:8000/",
+        "origin": "http://127.0.0.1:8000/",
+        "contentType": "text/plain",
+        "author": {
+            "url": "http://127.0.0.1:8000/api/author/88b51df2-d0ad-4ce0-8506-9039a46dba21",
+            "pk": "88b51df2-d0ad-4ce0-8506-9039a46dba21",
+            "firstName": "John",
+            "lastName": "Doe",
+            "userName": "Jdoe",
+            "hostName": "http://127.0.0.1:8000",
+            "githubUrl": "https://github.com/jdoe"
+        },
+        "content": "safdasfa",
+        "permission": "P",
+        "categories": [],
+        "unlisted": false,
+        "visibleTo": []
+    }
+]
+```
+PUT /api/posts/<post_id> HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+[
+      {
+        "postid": "19203f9d-48cb-44f9-80ee-42baebb03fe7",
+        "title": "Hello there", ***Changed
+        "source": "http://127.0.0.1:8000/",
+        "origin": "http://127.0.0.1:8000/",
+        "contentType": "text/plain",
+        "content": "safdasfa",
+        "permission": "P",
+        "unlisted": false,
+    }
+]
+```
+```
+Response:
+         {
+             "query": "Update Post"
+             "success": True
+             "message": "Updated your Post"
+         }
+
+```
+DELETE /api/posts/<post_id> HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+```
+Response:
+
+      {
+        "query": "Delete Users Post"
+        "success": True
+        "message": "Deleted your Post"
+      }
+
+```
+## **Endpoint: https://project-cmput404.herokuapp.com/api/posts/<post_id>/comments**
+```
+Purpose: Retrieves and makes comments to a specified post 
+REST Methods: GET POST
+```
+```
+GET /api/posts/<post_id>/comments HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+```
+Response:
+{
+    "query": "Get Post Comments",
+    "success": true,
+    "comments": []
+}
+
+```
+POST /api/posts/<post_id>/comments HTTP/1.1
+HOST: https://project-cmput404.herokuapp.com
+Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Content-Type: application/json
+
+```
+{
+    "comment": "Hey there",
+    "contentType": text/plain,
+    "authorid": "88b51df2-d0ad-4ce0-8506-9039a46dba21"
+    "postid": "p19203f9d-48cb-44f9-80ee-42baebb03fe7"
+}
+
+```
+Response:
+      
+        {
+          "query": "Create Comment",
+          "success": true,
+          "message": "Comment created"
+        }
+```
+
  
+
+
+
