@@ -9,17 +9,53 @@ Yuqi Zhang yuqi8@ualberta.ca
 ```
 ```
 Currently our API serves the following endpoints:
+1. https://project-cmput404.herokuapp.com/api/auth/login
+2. https://project-cmput404.herokuapp.com/api/authors
+3. https://project-cmput404.herokuapp.com/api/authors/<author_id>
+4. https://project-cmput404.herokuapp.com/api/auth/login
+5. https://project-cmput404.herokuapp.com/api/authors/posts
+6. https://project-cmput404.herokuapp.com/api/posts
+7. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts
+8. https://project-cmput404.herokuapp.com/api/posts/<pk>
+9. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
+10. https://project-cmput404.herokuapp.com/api/friendRequest
+11. https://project-cmput404.herokuapp.com/api/friendResult
+12.https://project-cmput404.herokuapp.com/api/unfriend
 
-1. https://project-cmput404.herokuapp.com/api/authors
-2. https://project-cmput404.herokuapp.com/api/authors/<author_id>
-3. https://project-cmput404.herokuapp.com/api/authors/posts
-4. https://project-cmput404.herokuapp.com/api/posts
-5. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts
-6. https://project-cmput404.herokuapp.com/api/posts/<pk>
-7. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
-8. https://project-cmput404.herokuapp.com/api/friendRequest
-9. https://project-cmput404.herokuapp.com/api/friendResult
-10.https://project-cmput404.herokuapp.com/api/unfriend
+# Login Endpoint
+***
+##  Endpoint: https://project-cmput404.herokuapp.com/api/auth/login
+Use this endpoint to get a token so that you can access our other endpoints
+```
+POST /api/auth/login
+HOST: https://project-cmput404.herokuapp.com
+Content-Type: application/json
+```
+```
+Body:
+[
+    {
+        "userName": "team1",
+        "password": "abcd",
+    },
+]
+```
+```
+Response:
+[
+    {
+    "user": {
+        "id": 2,
+        "username": "team1",
+        "email": ""
+    },
+    "token": "adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914",
+    "isActive": true
+   }
+]
+```
+
+
 ```
 # Author Endpoints
 ***
