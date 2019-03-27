@@ -10,17 +10,16 @@ Yuqi Zhang yuqi8@ualberta.ca
 ```
 Currently our API serves the following endpoints:
 1. https://project-cmput404.herokuapp.com/api/auth/login
-2. https://project-cmput404.herokuapp.com/api/authors
-3. https://project-cmput404.herokuapp.com/api/authors/<author_id>
-4. https://project-cmput404.herokuapp.com/api/auth/login
-5. https://project-cmput404.herokuapp.com/api/authors/posts
-6. https://project-cmput404.herokuapp.com/api/posts
-7. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts
-8. https://project-cmput404.herokuapp.com/api/posts/<pk>
-9. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments
-10. https://project-cmput404.herokuapp.com/api/friendRequest
-11. https://project-cmput404.herokuapp.com/api/friendResult
-12.https://project-cmput404.herokuapp.com/api/unfriend
+2. https://project-cmput404.herokuapp.com/api/authors/
+3. https://project-cmput404.herokuapp.com/api/authors/<author_id>/
+4. https://project-cmput404.herokuapp.com/api/authors/posts/
+5. https://project-cmput404.herokuapp.com/api/posts/
+6. https://project-cmput404.herokuapp.com/api/authors/<author_id>/posts/
+7. https://project-cmput404.herokuapp.com/api/posts/<pk>/
+8. https://project-cmput404.herokuapp.com/api/posts/<pk>/comments/
+9. https://project-cmput404.herokuapp.com/api/friendRequest/
+10. https://project-cmput404.herokuapp.com/api/friendResult/
+11.https://project-cmput404.herokuapp.com/api/unfriend/
 ```
 
 ```
@@ -64,7 +63,7 @@ Response:
 ```
 # Author Endpoints
 ***
-##  Endpoint: https://project-cmput404.herokuapp.com/api/authors
+##  Endpoint: https://project-cmput404.herokuapp.com/api/authors/
 ```
 ```
 Purpose: Retrieves all authors hosted on the server
