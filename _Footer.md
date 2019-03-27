@@ -22,6 +22,7 @@ Currently our API serves the following endpoints:
 11. https://project-cmput404.herokuapp.com/api/friendResult
 12.https://project-cmput404.herokuapp.com/api/unfriend
 ```
+
 ```
 # Login Endpoint
 ***
@@ -64,6 +65,7 @@ Response:
 # Author Endpoints
 ***
 ##  Endpoint: https://project-cmput404.herokuapp.com/api/authors
+```
 ```
 Purpose: Retrieves all authors hosted on the server
 REST Methods: GET
