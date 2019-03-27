@@ -21,7 +21,7 @@ Currently our API serves the following endpoints:
 10. https://project-cmput404.herokuapp.com/api/friendRequest
 11. https://project-cmput404.herokuapp.com/api/friendResult
 12.https://project-cmput404.herokuapp.com/api/unfriend
-
+```
 # Login Endpoint
 ***
 ##  Endpoint: https://project-cmput404.herokuapp.com/api/auth/login
@@ -31,7 +31,9 @@ POST /api/auth/login
 HOST: https://project-cmput404.herokuapp.com
 Content-Type: application/json
 ```
+
 ```
+Example:
 Body:
 [
     {
@@ -49,7 +51,7 @@ Response:
         "username": "team1",
         "email": ""
     },
-    "token": "adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914",
+    "token": "adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914", Use this token
     "isActive": true
    }
 ]
@@ -65,9 +67,9 @@ Purpose: Retrieves all authors hosted on the server
 REST Methods: GET
 ```
 ```
-GET /api/authors HTTP/1.1
+GET /api/authors/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
-Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
 ```
 ```
@@ -97,12 +99,12 @@ Response:
 ## Endpoint: https://project-cmput404.herokuapp.com/api/author/<author_id>
 ```
 Purpose: Retrieves details and update author profile hosted on the server
-REST Methods: GET PUT
+REST Methods: GET PUT(Only Used Locally)
 ```
 ```
-GET /api/author/<author_id> HTTP/1.1
+GET /api/authors/<author_id>/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
-Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
 ```
 ```
@@ -120,9 +122,9 @@ Response:
 ]
 ```
 ```
-PUT /api/author/<author_id> HTTP/1.1
+PUT /api/author/<author_id>/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
-Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
 [
     {
@@ -148,14 +150,14 @@ Response:
 # Post Endpoints
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/author/posts**
 ```
-Purpose: Retrieves posts visible to current authenticated Author. An author can make a post
-on server this endpoint
+Purpose: Retrieves posts visible to current authenticated author on remote server.This will retrieve friends
+posts and permitted posts visible to user. To get public posts go to the endpoint below this 
 REST Methods: GET
 ```
 ```
-GET /api/author/posts HTTP/1.1
+GET /api/author/posts/?author=<author_url>(this is the url of the remote author) HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
-Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
 ```
 ```
@@ -212,7 +214,7 @@ Response:
                     "githubUrl": "https://github.com/adam12"
                 },
                 "content": "sfsfsf",
-                "permission": "P",
+                "permission": "F",
                 "categories": [],
                 "unlisted": false,
                 "visibleTo": [
@@ -234,9 +236,9 @@ REST Methods: GET
 ```
 
 ```
-GET /api/posts HTTP/1.1
+GET /api/posts/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
-Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
+Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
 ```
 ```
@@ -270,11 +272,11 @@ Response:
 
 ```
 Purpose: Retrieves updates and deletes a post of an authorized author
-REST Methods: GET PUT DELETE
+REST Methods: GET PUT(For local use) DELETE(for local use)
 ```
 
 ```
-GET /api/posts/<post_id> HTTP/1.1
+GET /api/posts/<post_id>/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -307,7 +309,7 @@ Response:
 ]
 ```
 ```
-PUT /api/posts/<post_id> HTTP/1.1
+PUT /api/posts/<post_id>/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -336,7 +338,7 @@ Response:
 
 ```
 ```
-DELETE /api/posts/<post_id> HTTP/1.1
+DELETE /api/posts/<post_id>/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -353,11 +355,11 @@ Response:
 ```
 ## **Endpoint: https://project-cmput404.herokuapp.com/api/posts/<post_id>/comments**
 ```
-Purpose: Retrieves and makes comments to a specified post
+Purpose: Retrieves and makes comments to a specified post.
 REST Methods: GET POST
 ```
 ```
-GET /api/posts/<post_id>/comments HTTP/1.1
+GET /api/posts/<post_id>/comments/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -372,7 +374,7 @@ Response:
 
 ```
 ```
-POST /api/posts/<post_id>/comments HTTP/1.1
+POST /api/posts/<post_id>/comments/ HTTP/1.1
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token f74b52ca8f7463a4654c4511c8f82ed3bb8f54abe00f692ae74df1c1df0e8c60
 Content-Type: application/json
@@ -380,9 +382,9 @@ Content-Type: application/json
 ```
 {
     "comment": "Hey there",
-    "contentType": text/plain,
-    "authorid": "88b51df2-d0ad-4ce0-8506-9039a46dba21"
-    "postid": "p19203f9d-48cb-44f9-80ee-42baebb03fe7"
+    "contentType": "text/plain",
+    "url": "https://127.0.0.1:8000/api/authors/5ddc1228-3830-41fd-aa95-83d80e9af76d"
+
 }
 
 ```
