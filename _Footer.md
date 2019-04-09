@@ -158,7 +158,8 @@ posts and permitted posts visible to user. To get public posts go to the endpoin
 REST Methods: GET
 ```
 ```
-GET /api/author/posts/?author=<author_url>(this is the url of the remote author) HTTP/1.1
+GET /api/author/posts/ HTTP/1.1
+Auth-User: <author_url>
 HOST: https://project-cmput404.herokuapp.com
 Authorization: Token adc8eabfee5bdb9b2af81d9dd00f1067666386da218e4f4f7e1f6db99f3db914
 Content-Type: application/json
